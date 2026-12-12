@@ -6,9 +6,9 @@
  */
 
 /**
- * 中国法定节假日放假日名单，北京时间 YYYY-MM-DD。2026 年国务院放假安排共 33 天，取自 github.com/NateScarlet/holiday-cn。
+ * 中国法定节假日放假日名单，北京时间 YYYY-MM-DD。2026 年按国务院放假安排共 33 天，2027 年按国办发明电〔2026〕10 号共 29 天。
  * 只收放假日，不收调休补班的周末——周末本就全天谷价，补班与否不影响判定。
- * 只内置 2026 年；新年度安排公布后在此补日期。表外年份退化为只认周末，与未加节假日前的行为一致。
+ * 新年度安排公布后在此补日期。表外年份退化为只认周末，与未加节假日前的行为一致。
  */
 export const HOLIDAYS_2026: ReadonlySet<string> = new Set([
   // 元旦
@@ -29,6 +29,29 @@ export const HOLIDAYS_2026: ReadonlySet<string> = new Set([
   '2026-10-06', '2026-10-07',
 ])
 
+/** 2027 年放假安排：国办发明电〔2026〕10 号，共 29 天。 */
+export const HOLIDAYS_2027: ReadonlySet<string> = new Set([
+  // 元旦
+  '2027-01-01', '2027-01-02', '2027-01-03',
+  // 春节
+  '2027-02-05', '2027-02-06', '2027-02-07', '2027-02-08', '2027-02-09',
+  '2027-02-10', '2027-02-11', '2027-02-12', '2027-02-13',
+  // 清明
+  '2027-04-03', '2027-04-04', '2027-04-05',
+  // 劳动节
+  '2027-05-01', '2027-05-02', '2027-05-03', '2027-05-04', '2027-05-05',
+  // 端午
+  '2027-06-09',
+  // 中秋
+  '2027-09-15',
+  // 国庆
+  '2027-10-01', '2027-10-02', '2027-10-03', '2027-10-04', '2027-10-05',
+  '2027-10-06', '2027-10-07',
+])
+
+/** 全部内置放假日，按年份分集合维护，判定只查这一份。 */
+export const HOLIDAYS: ReadonlySet<string> = new Set([...HOLIDAYS_2026, ...HOLIDAYS_2027])
+
 /**
  * 时刻是否为北京高峰。纯 UTC+8 数学换算，与系统时区无关，红线。政策：周末与中国法定节假日全天谷价，仅工作日有峰价；工作日峰段为 09:00–12:00、14:00–18:00 北京时间。
  */
@@ -39,7 +62,7 @@ export function isPeakBeijing(timeMs: number): boolean {
   // 用 getUTC* 拼北京日历日，不用 toISOString：无效时间戳上后者抛 RangeError 会打断计价，getUTC* 只会拼出不命中的串
   const month = String(shifted.getUTCMonth() + 1).padStart(2, '0')
   const dayOfMonth = String(shifted.getUTCDate()).padStart(2, '0')
-  if (HOLIDAYS_2026.has(`${shifted.getUTCFullYear()}-${month}-${dayOfMonth}`)) return false // 法定节假日全天谷价
+  if (HOLIDAYS.has(`${shifted.getUTCFullYear()}-${month}-${dayOfMonth}`)) return false // 法定节假日全天谷价
   const hour = shifted.getUTCHours()
   return (hour >= 9 && hour < 12) || (hour >= 14 && hour < 18)
 }
