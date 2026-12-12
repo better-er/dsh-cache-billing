@@ -66,7 +66,7 @@ dsh plugin --profile web remove dsh-cache-billing
 - host 侧用 `sessionProjections` 实现：会话内的步、轮、会话累计三级账目都由投影层按事件时刻的费率逐笔核算，`apply` 返回同一引用即无变化。
 - host 侧由 `src/index.ts` 经 esbuild 构建到 `lib/index.js`，client 侧由 `src/client.ts` 构建到 `lib/client.js`；`package.json` 声明 `dsh.client.platform: "web"`、`exports["./client"] → ./lib/client.js`，改源码后执行 `pnpm build` 重建。
 - 账目只认 `usage` 的 input / cacheRead / cacheWrite / output 四类 token，本地估算，实际扣费以账单为准。
-- 价格、峰谷时段、模型名白名单与显示名都写在 `src/index.ts` 的 `MODEL` 常量里，峰谷判定与法定节假日表在 `src/peak.ts`，host 与 client 共用，调整后重建即可。
+- 价格、峰谷时段、模型名白名单与显示名都写在 `src/index.ts` 的 `MODEL` 常量里，峰谷判定与法定节假日表在 `src/peak.ts`，节假日表内置 2026 与 2027 年共 62 天，host 与 client 共用，调整后重建即可。
 - 调试环色：浏览器控制台执行 `localStorage.setItem('dshcb.peakOverride', 'peak')` 强制高峰态，写 `offPeak` 强制低谷态，删掉该键回到按时刻自动判定；刷新页面立即生效，不刷新最迟一分钟。
 
 ## License
