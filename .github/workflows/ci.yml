@@ -29,7 +29,7 @@ jobs:
         uses: pnpm/action-setup@v4
         with:
           # 版本必须与 package.json 的 packageManager 完全一致，否则 action-setup 会报 Multiple versions of pnpm specified。
-          version: 9.15.9
+          version: 10.28.2
 
       - name: Setup Node
         uses: actions/setup-node@v4
