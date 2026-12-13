@@ -19,7 +19,7 @@
     "url": "git+https://github.com/better-er/dsh-cache-billing.git"
   },
   "author": "betterer",
-  "packageManager": "pnpm@9.15.9",
+  "packageManager": "pnpm@10.28.2",
   "type": "module",
   "main": "lib/index.js",
   "exports": {
@@ -51,7 +51,7 @@
     "typecheck": "tsc --noEmit"
   },
   "peerDependencies": {
-    "@deepseek-ai/dsh": "^0.2.0-rc.2"
+    "@deepseek-ai/dsh": "^0.3.0-rc.1"
   },
   "devDependencies": {
     "@types/react": "^19.2.18",
