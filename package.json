@@ -1,6 +1,6 @@
 {
   "name": "dsh-cache-billing",
-  "version": "0.1.8",
+  "version": "0.1.9",
   "engines": {
     "node": ">=26.3.1"
   },
@@ -30,14 +30,16 @@
     ".": "./lib/index.js",
     "./client": "./lib/client.js",
     "./cordis.patch.yml": "./cordis.patch.yml",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./icon": "./icon.svg"
   },
   "files": [
     "lib/index.js",
     "lib/index.js.map",
     "lib/client.js",
     "lib/client.js.map",
-    "cordis.patch.yml"
+    "cordis.patch.yml",
+    "icon.svg"
   ],
   "license": "MIT",
   "dsh": {
