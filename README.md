@@ -68,8 +68,8 @@ dsh plugin --profile web remove dsh-cache-billing
 - 价格、峰谷时段、模型名白名单与显示名都写在 `src/index.ts` 的 `MODEL` 常量里，峰谷判定与法定节假日表在 `src/peak.ts`，节假日表内置 2026 与 2027 年共 62 天，host 与 client 共用，调整后重建即可。
 - 调试环色：浏览器控制台执行 `localStorage.setItem('dshcb.peakOverride', 'peak')` 强制高峰态，写 `offPeak` 强制低谷态，删掉该键回到按时刻自动判定；刷新页面立即生效，不刷新最迟一分钟。
 
-## License
+## 许可
 
-[MIT](./LICENSE)
+本项目采用 [MITNC-1.0](./LICENSE)，允许修改、分发和商用。授权范围不包括 Anthropic 及第 2 条列明的其他主体。 [NOTICE](./NOTICE) 列出的第三方贡献沿用原 MIT 许可。
 
 [![](https://img.shields.io/badge/powered_by-dsh-4D6BFE?style=flat-square&logo=deepseek&logoColor=white)](https://github.com/deepseek-ai/deepseek-harness)

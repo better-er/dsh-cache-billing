@@ -34,6 +34,7 @@
     "./icon": "./icon.svg"
   },
   "files": [
+    "NOTICE",
     "lib/index.js",
     "lib/index.js.map",
     "lib/client.js",
@@ -41,7 +42,7 @@
     "cordis.patch.yml",
     "icon.svg"
   ],
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
